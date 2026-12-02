@@ -103,7 +103,9 @@ int main(void)
     bad[3].writeback=1;bad[3].shareability=3;success(c,bad,5); /* Consistent physical aliases allowed. */
     memcpy(bad,r,sizeof(r));bad[3].permissions=2;refusal(c,bad,5,CAPACITY,ArmSmmu4KBadRange);
     memcpy(bad,r,sizeof(r));bad[3].iova++;refusal(c,bad,5,CAPACITY,ArmSmmu4KBadRange);
-    memcpy(bad,r,sizeof(r));bad[3].writeback=2;refusal(c,bad,5,CAPACITY,ArmSmmu4KBadRange);
+    memcpy(bad,r,sizeof(r));bad[3].writeback=3;refusal(c,bad,5,CAPACITY,ArmSmmu4KBadRange);
+    bad[3].writeback=ArmSmmu4KDevice;success(c,bad,5);
+    bad[3].permissions|=ArmSmmu4KExecute;refusal(c,bad,5,CAPACITY,ArmSmmu4KBadRange);
     memcpy(bad,r,sizeof(r));bad[3].shareability=1;refusal(c,bad,5,CAPACITY,ArmSmmu4KBadRange);
     memcpy(bad,r,sizeof(r));bad[3].physical=r[1].physical;bad[3].writeback=1;
     refusal(c,bad,5,CAPACITY,ArmSmmu4KOverlap); /* Same MAIR, different SH. */
